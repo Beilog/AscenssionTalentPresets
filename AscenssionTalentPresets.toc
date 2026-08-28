@@ -1,0 +1,11 @@
+## Interface: 30300
+## Title: Ascenssion Talent Presets
+## Notes: Save and reapply talent builds and action bars on Project Ascension.
+## Author: AscenssionTalentPresets
+## Version: 0.3.2
+## SavedVariablesPerCharacter: AscenssionTalentPresetsDB
+
+Core.lua
+ActionBars.lua
+CharacterAdvancement.lua
+UI.lua
