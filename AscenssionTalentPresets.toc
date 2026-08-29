@@ -2,7 +2,7 @@
 ## Title: Ascenssion Talent Presets
 ## Notes: Save and reapply talent builds and action bars on Project Ascension.
 ## Author: AscenssionTalentPresets
-## Version: 0.3.2
+## Version: 0.3.3
 ## SavedVariablesPerCharacter: AscenssionTalentPresetsDB
 
 Core.lua
