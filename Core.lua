@@ -671,10 +671,25 @@ function ATP:GetPresetSummary(preset)
     end
 
     local treeParts = {}
-    for treeName, points in pairs(treePoints) do
-        table.insert(treeParts, treeName .. ": " .. points)
+    local addedTrees = {}
+    for _, tree in ipairs(preset.trees or {}) do
+        local treeName = tree.name
+        if treeName and treePoints[treeName] ~= nil and not addedTrees[treeName] then
+            table.insert(treeParts, treeName .. ": " .. treePoints[treeName])
+            addedTrees[treeName] = true
+        end
     end
-    table.sort(treeParts)
+
+    local remainingTreeParts = {}
+    for treeName, points in pairs(treePoints) do
+        if not addedTrees[treeName] then
+            table.insert(remainingTreeParts, treeName .. ": " .. points)
+        end
+    end
+    table.sort(remainingTreeParts)
+    for _, treePart in ipairs(remainingTreeParts) do
+        table.insert(treeParts, treePart)
+    end
 
     local updated = "Unknown"
     if preset.updatedAt and type(date) == "function" then
@@ -897,6 +912,7 @@ eventFrame:SetScript("OnEvent", function(_, event, argument)
         if ATP.applyState then
             ATP:CancelApply("Specialization changed while loading the preset. Select the matching preset and try again.")
         end
+        ATP:NotifyPresetChanged()
         return
     end
 
